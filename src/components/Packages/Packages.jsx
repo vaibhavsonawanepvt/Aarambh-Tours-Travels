@@ -9,10 +9,14 @@ import {
   Users,
   Compass,
   Landmark,
-  Plane,
-  Hotel,
   Car,
 } from '../Icons';
+import goaImg from '../../assets/packages/goa.jpg';
+import mahabaleshwarImg from '../../assets/packages/mahabaleshwar.jpg';
+import shirdiImg from '../../assets/packages/shirdi.jpg';
+import kashmirImg from '../../assets/packages/kashmir.jpg';
+import lonavalaImg from '../../assets/packages/lonavala.jpg';
+import rajasthanImg from '../../assets/packages/rajasthan.jpg';
 import './Packages.css';
 
 function Packages() {
@@ -22,6 +26,7 @@ function Packages() {
     {
       id: 1,
       name: 'Goa Beach Getaway',
+      location: 'Baga, Calangute & Fort Aguada',
       category: 'premium',
       duration: '3 Days / 2 Nights',
       price: 8999,
@@ -29,14 +34,14 @@ function Packages() {
       rating: 4.8,
       reviews: 245,
       tag: 'Bestseller',
-      gradient: 'linear-gradient(135deg, #0ea5e9, #2563eb)',
       accent: '#0ea5e9',
-      icon: Plane,
+      image: goaImg,
       features: ['Beachfront Hotel', 'Breakfast Included', 'Sightseeing Tours', 'AC Transport'],
     },
     {
       id: 2,
       name: 'Mahabaleshwar Hills',
+      location: 'Arthur Seat, Venna Lake & Panchgani',
       category: 'family',
       duration: '2 Days / 1 Night',
       price: 4999,
@@ -44,14 +49,14 @@ function Packages() {
       rating: 4.6,
       reviews: 189,
       tag: 'Family Pick',
-      gradient: 'linear-gradient(135deg, #10b981, #059669)',
       accent: '#10b981',
-      icon: Compass,
+      image: mahabaleshwarImg,
       features: ['Hill Resort Stay', 'All Meals', 'Guided Tours', 'AC Vehicle'],
     },
     {
       id: 3,
       name: 'Shirdi Pilgrimage',
+      location: 'Sai Baba Mandir & Shani Shingnapur',
       category: 'pilgrimage',
       duration: '1 Day Trip',
       price: 1499,
@@ -59,14 +64,14 @@ function Packages() {
       rating: 4.9,
       reviews: 512,
       tag: 'Top Rated',
-      gradient: 'linear-gradient(135deg, #f59e0b, #ea580c)',
       accent: '#f59e0b',
-      icon: Landmark,
+      image: shirdiImg,
       features: ['AC XL6 Ride', 'VIP Darshan', 'Prasad Included', 'Tour Guide'],
     },
     {
       id: 4,
       name: 'Kashmir Valley Dream',
+      location: 'Srinagar Dal Lake, Gulmarg & Pahalgam',
       category: 'premium',
       duration: '5 Days / 4 Nights',
       price: 24999,
@@ -74,14 +79,14 @@ function Packages() {
       rating: 4.9,
       reviews: 98,
       tag: 'Luxury',
-      gradient: 'linear-gradient(135deg, #6366f1, #4f46e5)',
       accent: '#6366f1',
-      icon: Crown,
+      image: kashmirImg,
       features: ['Flights Included', 'Luxury Hotel', 'All Meals', 'Houseboat Stay'],
     },
     {
       id: 5,
       name: 'Lonavala Adventure',
+      location: 'Tiger Point, Bhushi Dam & Karla Caves',
       category: 'adventure',
       duration: '2 Days / 1 Night',
       price: 3499,
@@ -89,14 +94,14 @@ function Packages() {
       rating: 4.5,
       reviews: 320,
       tag: 'Adventure',
-      gradient: 'linear-gradient(135deg, #14b8a6, #0d9488)',
       accent: '#14b8a6',
-      icon: MapPin,
+      image: lonavalaImg,
       features: ['Resort Stay', 'Guided Trekking', 'Valley Points', 'AC Transport'],
     },
     {
       id: 6,
       name: 'Royal Rajasthan',
+      location: 'Jaipur Hawa Mahal, Udaipur & Jodhpur',
       category: 'premium',
       duration: '7 Days / 6 Nights',
       price: 29999,
@@ -104,9 +109,8 @@ function Packages() {
       rating: 4.7,
       reviews: 156,
       tag: 'Heritage',
-      gradient: 'linear-gradient(135deg, #f43f5e, #e11d48)',
       accent: '#f43f5e',
-      icon: Hotel,
+      image: rajasthanImg,
       features: ['Heritage Hotels', 'All Meals', 'Private Car', 'Expert Guide'],
     },
   ];
@@ -131,7 +135,7 @@ function Packages() {
           </span>
           <h2 className="section-title">Explore Our Premium Packages</h2>
           <p className="section-desc">
-            Handcrafted tours for every traveler — from relaxing weekend getaways to luxury family vacations.
+            Handcrafted tours with iconic scenic spots — from relaxing weekend getaways to luxury family vacations.
           </p>
         </div>
 
@@ -154,20 +158,27 @@ function Packages() {
 
         <div className="pkg__grid">
           {list.map((p) => {
-            const PkgIcon = p.icon;
             const discount = Math.round((1 - p.price / p.was) * 100);
             return (
               <div key={p.id} className="pkg__card" style={{ '--pkg-accent': p.accent }}>
-                <div className="pkg__card-top" style={{ background: p.gradient }}>
-                  <span className="pkg__card-tag">{p.tag}</span>
-                  <div className="pkg__card-visual">
-                    <PkgIcon size={44} strokeWidth={1.6} />
-                  </div>
+                <div className="pkg__card-top">
+                  <img
+                    src={p.image}
+                    alt={`${p.name} — ${p.location}`}
+                    className="pkg__card-img"
+                    loading="lazy"
+                  />
+                  <div className="pkg__card-scrim" />
+                  <span className="pkg__card-tag" style={{ background: p.accent }}>{p.tag}</span>
                   <span className="pkg__card-dur">{p.duration}</span>
                 </div>
 
                 <div className="pkg__card-body">
                   <h3 className="pkg__card-name">{p.name}</h3>
+                  <div className="pkg__card-spot">
+                    <MapPin size={13} strokeWidth={2.3} />
+                    <span>{p.location}</span>
+                  </div>
 
                   <div className="pkg__card-rating">
                     <div className="pkg__card-stars">
