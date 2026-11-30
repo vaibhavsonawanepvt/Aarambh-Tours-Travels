@@ -7,8 +7,9 @@ import shirdiImg from '../../assets/packages/shirdi.jpg';
 import './InstagramFeed.css';
 
 const IG_PROFILE_URL = 'https://www.instagram.com/aarambh_tours_and_travels_?fqnt=MXczdjF0YjI2ZG43Yw==';
+const IG_PROFILE_EMBED = 'https://www.instagram.com/aarambh_tours_and_travels_/embed/';
 const IG_HANDLE = '@aarambh_tours_and_travels_';
-const STORAGE_KEY = 'aarambh_ig_reels_v1';
+const STORAGE_KEY = 'aarambh_ig_reels_v2';
 
 const DEFAULT_HIGHLIGHTS = [
   {
@@ -16,6 +17,7 @@ const DEFAULT_HIGHLIGHTS = [
     title: 'Sangamner ↔ Pune Daily XL6 Comfort',
     caption: 'Smooth morning AC ride in our Maruti Suzuki XL6 — ₹400/seat.',
     thumb: lonavalaImg,
+    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-driving-on-a-winding-mountain-road-41524-large.mp4',
     url: IG_PROFILE_URL,
     embedUrl: '',
   },
@@ -24,6 +26,7 @@ const DEFAULT_HIGHLIGHTS = [
     title: 'Goa Beach Getaway Highlights',
     caption: 'Sunset beaches, Fort Aguada & group tour memories.',
     thumb: goaImg,
+    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4',
     url: IG_PROFILE_URL,
     embedUrl: '',
   },
@@ -32,6 +35,7 @@ const DEFAULT_HIGHLIGHTS = [
     title: 'Shirdi Sai Darshan Yatra',
     caption: 'Peaceful family pilgrimage trips from Sangamner.',
     thumb: shirdiImg,
+    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-lit-oil-lamps-in-a-temple-42591-large.mp4',
     url: IG_PROFILE_URL,
     embedUrl: '',
   },
@@ -40,6 +44,7 @@ const DEFAULT_HIGHLIGHTS = [
     title: 'Kashmir Dal Lake & Snow Peaks',
     caption: 'All-India luxury holiday packages with guided sightseeing.',
     thumb: kashmirImg,
+    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-lake-surrounded-by-mountains-41540-large.mp4',
     url: IG_PROFILE_URL,
     embedUrl: '',
   },
@@ -66,6 +71,9 @@ function InstagramFeed() {
   });
 
   const [showAdd, setShowAdd] = useState(false);
+  const [showProfileEmbed, setShowProfileEmbed] = useState(false);
+  const [activeVideo, setActiveVideo] = useState(null);
+  const [videoError, setVideoError] = useState(false);
   const [reelInput, setReelInput] = useState({ title: '', url: '' });
   const [inputErr, setInputErr] = useState('');
   const [syncing, setSyncing] = useState(false);
@@ -93,6 +101,7 @@ function InstagramFeed() {
             title: post.caption ? post.caption.slice(0, 48) : 'Aarambh Travel Reel',
             caption: post.caption || '',
             thumb: post.thumbnail_url || post.media_url || lonavalaImg,
+            videoUrl: post.media_type === 'VIDEO' ? post.media_url : '',
             url: post.permalink || IG_PROFILE_URL,
             embedUrl: post.permalink ? extractEmbedUrl(post.permalink) : '',
           }));
@@ -118,6 +127,7 @@ function InstagramFeed() {
       title: reelInput.title.trim() || 'Aarambh Travel Reel',
       caption: 'Watch directly from our Instagram @aarambh_tours_and_travels_',
       thumb: lonavalaImg,
+      videoUrl: '',
       url: reelInput.url.trim(),
       embedUrl: embed,
     };
@@ -150,6 +160,7 @@ function InstagramFeed() {
             title: post.caption ? post.caption.slice(0, 48) : 'Aarambh Travel Reel',
             caption: post.caption || '',
             thumb: post.thumbnail_url || post.media_url || lonavalaImg,
+            videoUrl: post.media_type === 'VIDEO' ? post.media_url : '',
             url: post.permalink || IG_PROFILE_URL,
             embedUrl: post.permalink ? extractEmbedUrl(post.permalink) : '',
           }));
@@ -157,6 +168,11 @@ function InstagramFeed() {
         }
       })
       .finally(() => setSyncing(false));
+  };
+
+  const openVideoPlayer = (item) => {
+    setVideoError(false);
+    setActiveVideo(item);
   };
 
   return (
@@ -169,7 +185,7 @@ function InstagramFeed() {
           </span>
           <h2 className="section-title">Watch Our Latest Journeys</h2>
           <p className="section-desc">
-            Follow <strong>{IG_HANDLE}</strong> for daily Sangamner–Pune XL6 updates, tour reels &amp; happy traveler moments.
+            Click any video below to play, or view live reels from <strong>{IG_HANDLE}</strong>.
           </p>
         </div>
 
@@ -180,7 +196,7 @@ function InstagramFeed() {
             </span>
             <div>
               <strong>{IG_HANDLE}</strong>
-              <span>Official Reels &amp; Travel Stories</span>
+              <span>Official Reels &amp; Travel Videos</span>
             </div>
           </div>
 
@@ -196,11 +212,19 @@ function InstagramFeed() {
             </button>
             <button
               type="button"
+              className="ig__btn ig__btn--ghost"
+              onClick={() => setShowProfileEmbed((p) => !p)}
+            >
+              <Instagram size={14} />
+              <span>{showProfileEmbed ? 'Hide IG Page' : 'View IG Page'}</span>
+            </button>
+            <button
+              type="button"
               className="ig__btn ig__btn--dark"
               onClick={() => setShowAdd((p) => !p)}
             >
               <Sparkles size={14} />
-              <span>{showAdd ? 'Close' : '+ Embed Reel Video'}</span>
+              <span>{showAdd ? 'Close' : '+ Embed Reel'}</span>
             </button>
             <a
               href={IG_PROFILE_URL}
@@ -214,6 +238,23 @@ function InstagramFeed() {
             </a>
           </div>
         </div>
+
+        {showProfileEmbed && (
+          <div className="ig__profile-embed">
+            <div className="ig__profile-embed-head">
+              <strong>Live Instagram Page — {IG_HANDLE}</strong>
+              <a href={IG_PROFILE_URL} target="_blank" rel="noreferrer">
+                Open in Instagram App <ExternalLink size={13} />
+              </a>
+            </div>
+            <iframe
+              src={IG_PROFILE_EMBED}
+              title="Aarambh Tours & Travels Instagram Profile"
+              className="ig__profile-iframe"
+              loading="lazy"
+            />
+          </div>
+        )}
 
         {showAdd && (
           <form className="ig__form" onSubmit={handleAddReel}>
@@ -264,39 +305,110 @@ function InstagramFeed() {
                   />
                 </div>
               ) : (
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="ig__card-link"
-                >
-                  <div className="ig__thumb-wrap">
-                    <img src={item.thumb} alt={item.title} className="ig__thumb" loading="lazy" />
-                    <div className="ig__scrim" />
-                    <span className="ig__reel-badge">
-                      <Instagram size={13} />
-                      <span>Reel</span>
-                    </span>
-                    <div className="ig__play-circle" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <polygon points="6 4 20 12 6 20 6 4" />
-                      </svg>
+                <div className="ig__card-link">
+                  <button
+                    type="button"
+                    className="ig__thumb-btn"
+                    onClick={() => openVideoPlayer(item)}
+                    aria-label={`Play ${item.title}`}
+                  >
+                    <div className="ig__thumb-wrap">
+                      <img src={item.thumb} alt={item.title} className="ig__thumb" loading="lazy" />
+                      <div className="ig__scrim" />
+                      <span className="ig__reel-badge">
+                        <Instagram size={13} />
+                        <span>Play Video</span>
+                      </span>
+                      <div className="ig__play-circle" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                          <polygon points="6 4 20 12 6 20 6 4" />
+                        </svg>
+                      </div>
                     </div>
-                  </div>
+                  </button>
                   <div className="ig__card-body">
                     <h3 className="ig__card-title">{item.title}</h3>
                     <p className="ig__card-cap">{item.caption}</p>
-                    <span className="ig__watch-cta">
-                      <span>Watch on Instagram</span>
-                      <ExternalLink size={13} />
-                    </span>
+                    <div className="ig__card-foot">
+                      <button
+                        type="button"
+                        className="ig__play-text-btn"
+                        onClick={() => openVideoPlayer(item)}
+                      >
+                        Play Here
+                      </button>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ig__watch-cta"
+                      >
+                        <span>Instagram</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    </div>
                   </div>
-                </a>
+                </div>
               )}
             </article>
           ))}
         </div>
       </div>
+
+      {/* Playable Reel Video Modal */}
+      {activeVideo && (
+        <div
+          className="ig-modal"
+          onClick={() => setActiveVideo(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="ig-modal__box" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="ig-modal__close"
+              onClick={() => setActiveVideo(null)}
+              aria-label="Close video player"
+            >
+              <X size={18} strokeWidth={2.5} />
+            </button>
+
+            <div className="ig-modal__player">
+              {!videoError && activeVideo.videoUrl ? (
+                <video
+                  src={activeVideo.videoUrl}
+                  poster={activeVideo.thumb}
+                  controls
+                  autoPlay
+                  playsInline
+                  loop
+                  className="ig-modal__video"
+                  onError={() => setVideoError(true)}
+                />
+              ) : (
+                <div className="ig-modal__fallback">
+                  <img src={activeVideo.thumb} alt={activeVideo.title} />
+                  <a
+                    href={activeVideo.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ig__btn ig__btn--brand"
+                  >
+                    <Instagram size={15} />
+                    <span>Watch on {IG_HANDLE}</span>
+                    <ExternalLink size={13} />
+                  </a>
+                </div>
+              )}
+            </div>
+
+            <div className="ig-modal__info">
+              <strong>{activeVideo.title}</strong>
+              <p>{activeVideo.caption}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
