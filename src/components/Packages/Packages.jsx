@@ -10,17 +10,26 @@ import {
   Compass,
   Landmark,
   Car,
+  X,
 } from '../Icons';
 import goaImg from '../../assets/packages/goa.jpg';
+import goaFortImg from '../../assets/packages/goa-fort.jpg';
 import mahabaleshwarImg from '../../assets/packages/mahabaleshwar.jpg';
+import mahabaleshwarLakeImg from '../../assets/packages/mahabaleshwar-lake.jpg';
 import shirdiImg from '../../assets/packages/shirdi.jpg';
+import shirdiCourtyardImg from '../../assets/packages/shirdi-courtyard.jpg';
 import kashmirImg from '../../assets/packages/kashmir.jpg';
+import kashmirGulmargImg from '../../assets/packages/kashmir-gulmarg.jpg';
 import lonavalaImg from '../../assets/packages/lonavala.jpg';
+import lonavalaTigerImg from '../../assets/packages/lonavala-tiger.jpg';
 import rajasthanImg from '../../assets/packages/rajasthan.jpg';
+import rajasthanHawaImg from '../../assets/packages/rajasthan-hawamahal.jpg';
 import './Packages.css';
 
 function Packages() {
   const [tab, setTab] = useState('all');
+  const [activeGallery, setActiveGallery] = useState(null);
+  const [activeSpotIdx, setActiveSpotIdx] = useState(0);
 
   const packages = [
     {
@@ -36,6 +45,10 @@ function Packages() {
       tag: 'Bestseller',
       accent: '#0ea5e9',
       image: goaImg,
+      spots: [
+        { name: 'Baga & Calangute Beach', img: goaImg, desc: 'Golden sunset sands, water sports & palm-lined shacks.' },
+        { name: 'Fort Aguada Lighthouse', img: goaFortImg, desc: '17th-century Portuguese sea fort overlooking the Arabian Sea.' },
+      ],
       features: ['Beachfront Hotel', 'Breakfast Included', 'Sightseeing Tours', 'AC Transport'],
     },
     {
@@ -51,6 +64,10 @@ function Packages() {
       tag: 'Family Pick',
       accent: '#10b981',
       image: mahabaleshwarImg,
+      spots: [
+        { name: 'Arthur Seat & Valley View', img: mahabaleshwarImg, desc: 'Misty Sahyadri cliffs & panoramic sunrise viewpoints.' },
+        { name: 'Venna Lake Boating', img: mahabaleshwarLakeImg, desc: 'Peaceful rowboat rides surrounded by lush green hills.' },
+      ],
       features: ['Hill Resort Stay', 'All Meals', 'Guided Tours', 'AC Vehicle'],
     },
     {
@@ -66,6 +83,10 @@ function Packages() {
       tag: 'Top Rated',
       accent: '#f59e0b',
       image: shirdiImg,
+      spots: [
+        { name: 'Sai Baba Samadhi Mandir', img: shirdiImg, desc: 'Peaceful darshan & morning aarti at Shirdi temple complex.' },
+        { name: 'Shani Shingnapur & Courtyard', img: shirdiCourtyardImg, desc: 'Sacred stone courtyard & evening diya darshan.' },
+      ],
       features: ['AC XL6 Ride', 'VIP Darshan', 'Prasad Included', 'Tour Guide'],
     },
     {
@@ -81,6 +102,10 @@ function Packages() {
       tag: 'Luxury',
       accent: '#6366f1',
       image: kashmirImg,
+      spots: [
+        { name: 'Srinagar Dal Lake Shikara', img: kashmirImg, desc: 'Traditional wooden shikara ride & cedar houseboat stay.' },
+        { name: 'Gulmarg Snow Gondola', img: kashmirGulmargImg, desc: 'Snow-capped Himalayan peaks & iconic cable car ride.' },
+      ],
       features: ['Flights Included', 'Luxury Hotel', 'All Meals', 'Houseboat Stay'],
     },
     {
@@ -96,6 +121,10 @@ function Packages() {
       tag: 'Adventure',
       accent: '#14b8a6',
       image: lonavalaImg,
+      spots: [
+        { name: 'Bhushi Dam & Waterfalls', img: lonavalaImg, desc: 'Lush monsoon cliffs, cascading falls & ghat drives.' },
+        { name: 'Tiger Point Cliff', img: lonavalaTigerImg, desc: 'Dramatic cloud-kissed valley drop & sunset point.' },
+      ],
       features: ['Resort Stay', 'Guided Trekking', 'Valley Points', 'AC Transport'],
     },
     {
@@ -111,6 +140,10 @@ function Packages() {
       tag: 'Heritage',
       accent: '#f43f5e',
       image: rajasthanImg,
+      spots: [
+        { name: 'Udaipur Lake Palace', img: rajasthanImg, desc: 'Royal sandstone palaces reflecting over Lake Pichola.' },
+        { name: 'Jaipur Hawa Mahal', img: rajasthanHawaImg, desc: 'Iconic pink sandstone Palace of Winds in Jaipur.' },
+      ],
       features: ['Heritage Hotels', 'All Meals', 'Private Car', 'Expert Guide'],
     },
   ];
@@ -125,6 +158,11 @@ function Packages() {
 
   const list = tab === 'all' ? packages : packages.filter((p) => p.category === tab);
 
+  const openGallery = (pkg, spotIdx = 0) => {
+    setActiveGallery(pkg);
+    setActiveSpotIdx(spotIdx);
+  };
+
   return (
     <section id="packages" className="pkg">
       <div className="pkg__inner">
@@ -135,7 +173,7 @@ function Packages() {
           </span>
           <h2 className="section-title">Explore Our Premium Packages</h2>
           <p className="section-desc">
-            Handcrafted tours with iconic scenic spots — from relaxing weekend getaways to luxury family vacations.
+            Handcrafted tours with real tourist spot previews — click any spot photo to view in full size.
           </p>
         </div>
 
@@ -161,7 +199,7 @@ function Packages() {
             const discount = Math.round((1 - p.price / p.was) * 100);
             return (
               <div key={p.id} className="pkg__card" style={{ '--pkg-accent': p.accent }}>
-                <div className="pkg__card-top">
+                <div className="pkg__card-top" onClick={() => openGallery(p, 0)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && openGallery(p, 0)}>
                   <img
                     src={p.image}
                     alt={`${p.name} — ${p.location}`}
@@ -178,6 +216,24 @@ function Packages() {
                   <div className="pkg__card-spot">
                     <MapPin size={13} strokeWidth={2.3} />
                     <span>{p.location}</span>
+                  </div>
+
+                  {/* Tourist Spots Photo Strip */}
+                  <div className="pkg__spots">
+                    <span className="pkg__spots-label">Tourist Spots Covered</span>
+                    <div className="pkg__spots-grid">
+                      {p.spots.map((spot, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          className="pkg__spot-thumb"
+                          onClick={() => openGallery(p, idx)}
+                        >
+                          <img src={spot.img} alt={spot.name} loading="lazy" />
+                          <span className="pkg__spot-name">{spot.name}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="pkg__card-rating">
@@ -233,6 +289,64 @@ function Packages() {
           })}
         </div>
       </div>
+
+      {/* Interactive Spot Photo Gallery Modal */}
+      {activeGallery && (
+        <div className="pkg-modal" onClick={() => setActiveGallery(null)} role="dialog" aria-modal="true">
+          <div className="pkg-modal__box" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="pkg-modal__close"
+              onClick={() => setActiveGallery(null)}
+              aria-label="Close spot gallery"
+            >
+              <X size={18} strokeWidth={2.5} />
+            </button>
+
+            <div className="pkg-modal__hero">
+              <img
+                src={activeGallery.spots[activeSpotIdx].img}
+                alt={activeGallery.spots[activeSpotIdx].name}
+              />
+              <span className="pkg-modal__badge" style={{ background: activeGallery.accent }}>
+                {activeGallery.name}
+              </span>
+            </div>
+
+            <div className="pkg-modal__content">
+              <h3 className="pkg-modal__spot-title">{activeGallery.spots[activeSpotIdx].name}</h3>
+              <p className="pkg-modal__spot-desc">{activeGallery.spots[activeSpotIdx].desc}</p>
+
+              <div className="pkg-modal__thumbs">
+                {activeGallery.spots.map((spot, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={`pkg-modal__thumb ${idx === activeSpotIdx ? 'pkg-modal__thumb--on' : ''}`}
+                    onClick={() => setActiveSpotIdx(idx)}
+                  >
+                    <img src={spot.img} alt={spot.name} />
+                    <span>{spot.name}</span>
+                  </button>
+                ))}
+              </div>
+
+              <a
+                href="#booking"
+                className="pkg__card-btn"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveGallery(null);
+                  document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                <span>Book {activeGallery.name} — ₹{activeGallery.price.toLocaleString()}</span>
+                <ArrowRight size={15} strokeWidth={2.5} />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
