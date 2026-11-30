@@ -10,12 +10,10 @@ import {
   Sparkles,
   Snowflake,
 } from '../Icons';
-import { useLang } from '../../context/LanguageContext';
 import './Hero.css';
 
 function Hero() {
   const [visible, setVisible] = useState(false);
-  const { t } = useLang();
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 80);
@@ -42,13 +40,13 @@ function Hero() {
         <div className="hero__content">
           <div className="hero__badge">
             <span className="hero__badge-pulse" />
-            <span>{t('Daily Sangamner ↔ Pune XL6 Service', 'दररोज संगमनेर ↔ पुणे XL6 सेवा')}</span>
+            <span>Daily Sangamner ↔ Pune XL6 Service</span>
           </div>
 
           <h1 className="hero__heading">
-            {t('Your Premium', 'तुमचा सुरक्षित')}
-            <span className="hero__heading-accent"> {t('Journey', 'प्रवास')} </span>
-            {t('Begins Here', 'इथून सुरू होतो')}
+            Your Premium
+            <span className="hero__heading-accent"> Journey </span>
+            Begins Here
           </h1>
 
           <p className="hero__text">
