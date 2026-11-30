@@ -331,3 +331,19 @@ export const Quote = ({ size = 20, strokeWidth = 2, className = '', style }) =>
       <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
     </>
   ));
+
+export const ChevronLeft = ({ size = 20, strokeWidth = 2, className = '', style }) =>
+  base(size, strokeWidth, className, style, <path d="m15 18-6-6 6-6" />);
+
+export const ChevronRight = ({ size = 20, strokeWidth = 2, className = '', style }) =>
+  base(size, strokeWidth, className, style, <path d="m9 18 6-6-6-6" />);
+
+export const ArrowLeftRight = ({ size = 20, strokeWidth = 2, className = '', style }) =>
+  base(size, strokeWidth, className, style, (
+    <>
+      <path d="M8 3 4 7l4 4" />
+      <path d="M4 7h16" />
+      <path d="m16 21 4-4-4-4" />
+      <path d="M20 17H4" />
+    </>
+  ));
