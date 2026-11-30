@@ -11,12 +11,14 @@ import {
   Map,
   Plane,
 } from '../Icons';
+import { useLang } from '../../context/LanguageContext';
 import './Navbar.css';
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const { lang, toggleLang, t } = useLang();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -115,9 +117,21 @@ function Navbar() {
               )}
             </li>
           ))}
+          <li className="navbar__lang-wrap">
+            <button
+              type="button"
+              className="nav__lang-btn"
+              onClick={toggleLang}
+              aria-label="Switch language between English and Marathi"
+            >
+              <span className={lang === 'en' ? 'nav__lang-active' : ''}>EN</span>
+              <span className="nav__lang-sep">/</span>
+              <span className={lang === 'mr' ? 'nav__lang-active' : ''}>मराठी</span>
+            </button>
+          </li>
           <li className="nav__item nav__item--cta">
             <a href="#booking" className="nav__cta" onClick={(e) => scrollTo(e, '#booking')}>
-              <span>Book Now</span>
+              <span>{t('Book Now', 'बुक करा')}</span>
               <ArrowRight size={16} strokeWidth={2.5} className="nav__cta-arrow" />
             </a>
           </li>

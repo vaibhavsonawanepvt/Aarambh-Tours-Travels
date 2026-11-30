@@ -482,7 +482,10 @@
 }
 
 @media (max-width: 600px) {
-  .pkg { padding: 72px 20px; }
+  .pkg { padding: 64px 16px; }
   .pkg__grid { grid-template-columns: 1fr; }
-  .pkg__tab { padding: 8px 16px; font-size: 13px; }
+  .pkg__tab { padding: 8px 14px; font-size: 12.5px; }
+  .pkg__card-feats { grid-template-columns: 1fr; }
+  .pkg-modal__hero { height: 220px; }
+  .pkg-modal__thumbs { grid-template-columns: 1fr; }
 }

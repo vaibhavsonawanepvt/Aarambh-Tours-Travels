@@ -12,12 +12,15 @@ import {
   Clock,
   ShieldCheck,
   MessageCircle,
+  Snowflake,
 } from '../Icons';
 import Toast from '../Toast/Toast';
 import './Booking.css';
 
 const TIME_SLOTS = ['06:00 AM', '08:30 AM', '11:00 AM', '02:00 PM', '05:00 PM', '08:00 PM'];
 const CITIES = ['Sangamner', 'Pune', 'Mumbai', 'Nashik', 'Shirdi', 'Ahmednagar'];
+const XL6_PRICE = 400;
+const XL6_NAME = 'Maruti Suzuki XL6';
 
 function Booking() {
   const [form, setForm] = useState({
@@ -30,20 +33,12 @@ function Booking() {
     passengers: '1',
     pickupPoint: '',
     tripType: 'one-way',
-    car: 'xl6',
   });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [bookingId, setBookingId] = useState('');
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState(null);
-
-  const cars = [
-    { id: 'xl6', name: 'Maruti XL6', seats: 6, price: 400, label: 'Popular', color: '#ff5e1a' },
-    { id: 'ertiga', name: 'Maruti Ertiga', seats: 7, price: 350, label: 'Value', color: '#0ea5e9' },
-    { id: 'innova', name: 'Toyota Innova', seats: 7, price: 500, label: 'Premium', color: '#6366f1' },
-    { id: 'swift', name: 'Maruti Swift', seats: 4, price: 300, label: 'Budget', color: '#10b981' },
-  ];
 
   const validate = (data) => {
     const nextErrors = {};
@@ -128,11 +123,10 @@ function Booking() {
     }, 800);
   };
 
-  const car = cars.find((c) => c.id === form.car);
-  const total = car ? car.price * +form.passengers * (form.tripType === 'round' ? 2 : 1) : 0;
+  const total = XL6_PRICE * +form.passengers * (form.tripType === 'round' ? 2 : 1);
 
   const whatsappReceiptUrl = `https://wa.me/919876543210?text=${encodeURIComponent(
-    `Hello Aarambh Tours & Travels!\nBooking ID: ${bookingId}\nName: ${form.name}\nPhone: ${form.phone}\nRoute: ${form.from} -> ${form.to} (${form.tripType})\nDate & Time: ${form.date} at ${form.timeSlot}\nPickup: ${form.pickupPoint}\nVehicle: ${car?.name}\nPassengers: ${form.passengers}\nTotal Fare: Rs.${total}`
+    `Hello Aarambh Tours & Travels!\nBooking ID: ${bookingId}\nName: ${form.name}\nPhone: ${form.phone}\nRoute: ${form.from} -> ${form.to} (${form.tripType})\nDate & Time: ${form.date} at ${form.timeSlot}\nPickup: ${form.pickupPoint}\nVehicle: ${XL6_NAME}\nPassengers: ${form.passengers}\nTotal Fare: Rs.${total}`
   )}`;
 
   return (
@@ -148,13 +142,13 @@ function Booking() {
             <span className="book__done-id">Booking ID: {bookingId}</span>
             <h2 className="book__done-title">Booking Confirmed!</h2>
             <p className="book__done-text">
-              Thank you, <strong>{form.name}</strong>. Your ride has been reserved successfully.
+              Thank you, <strong>{form.name}</strong>. Your XL6 ride has been reserved successfully.
             </p>
             <div className="book__done-info">
               <div className="book__done-row"><span>Route</span><span>{form.from} → {form.to} ({form.tripType === 'round' ? 'Round Trip' : 'One Way'})</span></div>
               <div className="book__done-row"><span>Date &amp; Time</span><span>{form.date} • {form.timeSlot}</span></div>
               <div className="book__done-row"><span>Pickup Landmark</span><span>{form.pickupPoint}</span></div>
-              <div className="book__done-row"><span>Vehicle</span><span>{car?.name}</span></div>
+              <div className="book__done-row"><span>Vehicle</span><span>{XL6_NAME} (AC)</span></div>
               <div className="book__done-row"><span>Passengers</span><span>{form.passengers}</span></div>
               <div className="book__done-row book__done-row--total"><span>Total Fare</span><span>₹{total}</span></div>
             </div>
@@ -190,11 +184,30 @@ function Booking() {
                 <Sparkles size={14} strokeWidth={2.5} />
                 Instant Reservation
               </span>
-              <h2 className="section-title">Book Your Ride</h2>
+              <h2 className="section-title">Book Your XL6 Ride</h2>
               <p className="section-desc">Fill in your journey details below and lock in your seat in seconds.</p>
             </div>
 
             <form className={`book__form ${loading ? 'book__form--loading' : ''}`} onSubmit={submit} noValidate>
+              {/* Fixed Vehicle Strip (XL6 Only) */}
+              <div className="book__xl6-banner">
+                <div className="book__xl6-left">
+                  <div className="book__xl6-icon">
+                    <Car size={22} strokeWidth={2} />
+                  </div>
+                  <div>
+                    <strong className="book__xl6-name">{XL6_NAME}</strong>
+                    <span className="book__xl6-meta">
+                      <Snowflake size={12} /> AC 6-Seater • Door-to-Door Pickup
+                    </span>
+                  </div>
+                </div>
+                <div className="book__xl6-price">
+                  <strong>₹{XL6_PRICE}</strong>
+                  <span>/ seat</span>
+                </div>
+              </div>
+
               {/* Trip Type */}
               <div className="book__row book__row--full">
                 <span className="book__label">Trip Type</span>
@@ -312,42 +325,11 @@ function Booking() {
                 </div>
               </div>
 
-              {/* Car Selection */}
-              <div className="book__row book__row--full">
-                <span className="book__label">Select Vehicle</span>
-                <div className="book__cars">
-                  {cars.map((c) => {
-                    const active = form.car === c.id;
-                    return (
-                      <button
-                        key={c.id}
-                        type="button"
-                        className={`book__car ${active ? 'book__car--on' : ''}`}
-                        style={{ '--car-color': c.color }}
-                        onClick={() => setForm({ ...form, car: c.id })}
-                      >
-                        {c.label && (
-                          <span className="book__car-label" style={{ background: c.color }}>
-                            {c.label}
-                          </span>
-                        )}
-                        <div className="book__car-icon" style={{ color: active ? c.color : 'var(--text-muted)', background: active ? `${c.color}16` : 'var(--bg-light)' }}>
-                          <Car size={24} strokeWidth={1.9} />
-                        </div>
-                        <span className="book__car-name">{c.name}</span>
-                        <span className="book__car-info">{c.seats} Seats</span>
-                        <span className="book__car-rate" style={{ color: c.color }}>₹{c.price}/seat</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               {/* Summary & Features */}
               <div className="book__summary">
                 <div className="book__summary-row">
-                  <span>{car?.name} Fare ({form.timeSlot})</span>
-                  <span>₹{car?.price} × {form.passengers}</span>
+                  <span>{XL6_NAME} ({form.timeSlot})</span>
+                  <span>₹{XL6_PRICE} × {form.passengers}</span>
                 </div>
                 {form.tripType === 'round' && (
                   <div className="book__summary-row">
@@ -368,7 +350,7 @@ function Booking() {
               <div className="book__perks">
                 <span><ShieldCheck size={14} /> Free Cancellation</span>
                 <span><Clock size={14} /> Instant Confirmation</span>
-                <span><Car size={14} /> Verified Drivers</span>
+                <span><Car size={14} /> Verified XL6 Drivers</span>
               </div>
 
               <button type="submit" className="book__submit" disabled={loading}>
