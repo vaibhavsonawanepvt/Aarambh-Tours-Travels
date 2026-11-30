@@ -33,8 +33,8 @@ function Contact() {
     {
       icon: Instagram,
       label: 'Instagram',
-      value: '@aarambh_tours_travels',
-      href: 'https://instagram.com/aarambh_tours_travels',
+      value: '@aarambh_tours_and_travels_',
+      href: 'https://www.instagram.com/aarambh_tours_and_travels_?fqnt=MXczdjF0YjI2ZG43Yw==',
       color: '#e1306c',
       bg: '#fff1f5',
     },

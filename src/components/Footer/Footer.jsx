@@ -35,13 +35,13 @@ function Footer() {
               <ArrowRight size={16} strokeWidth={2.5} />
             </a>
             <a
-              href="https://instagram.com/aarambh_tours_travels"
+              href="https://www.instagram.com/aarambh_tours_and_travels_?fqnt=MXczdjF0YjI2ZG43Yw=="
               target="_blank"
               rel="noreferrer"
               className="footer__ig-pill"
             >
               <Instagram size={17} strokeWidth={2.2} />
-              <span>@aarambh_tours_travels</span>
+              <span>@aarambh_tours_and_travels_</span>
               <ExternalLink size={13} />
             </a>
           </div>
@@ -64,15 +64,15 @@ function Footer() {
             </p>
             <div className="footer__socials">
               <a
-                href="https://instagram.com/aarambh_tours_travels"
+                href="https://www.instagram.com/aarambh_tours_and_travels_?fqnt=MXczdjF0YjI2ZG43Yw=="
                 target="_blank"
                 rel="noreferrer"
                 className="footer__social footer__social--ig"
-                aria-label="Instagram @aarambh_tours_travels"
-                title="Follow @aarambh_tours_travels on Instagram"
+                aria-label="Instagram @aarambh_tours_and_travels_"
+                title="Follow @aarambh_tours_and_travels_ on Instagram"
               >
                 <Instagram size={18} />
-                <span>@aarambh_tours_travels</span>
+                <span>@aarambh_tours_and_travels_</span>
               </a>
               <a
                 href="https://wa.me/919876543210"
@@ -146,8 +146,12 @@ function Footer() {
               </div>
               <div className="footer__contact-item">
                 <Instagram size={16} />
-                <a href="https://instagram.com/aarambh_tours_travels" target="_blank" rel="noreferrer">
-                  @aarambh_tours_travels
+                <a
+                  href="https://www.instagram.com/aarambh_tours_and_travels_?fqnt=MXczdjF0YjI2ZG43Yw=="
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  @aarambh_tours_and_travels_
                 </a>
               </div>
               <div className="footer__contact-item">

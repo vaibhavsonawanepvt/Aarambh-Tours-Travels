@@ -3,6 +3,7 @@ import Hero from './components/Hero/Hero';
 import Booking from './components/Booking/Booking';
 import DailyBooking from './components/DailyBooking/DailyBooking';
 import Packages from './components/Packages/Packages';
+import InstagramFeed from './components/InstagramFeed/InstagramFeed';
 import Reviews from './components/Reviews/Reviews';
 import Services from './components/Services/Services';
 import About from './components/About/About';
@@ -20,6 +21,7 @@ function App() {
       <Hero />
       <DailyBooking />
       <Packages />
+      <InstagramFeed />
       <Reviews />
       <Booking />
       <Services />
