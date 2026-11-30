@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Car,
   Snowflake,
@@ -13,19 +13,138 @@ import {
   Clock,
   PhoneCall,
   Sparkles,
+  ExternalLink,
+  RefreshCw,
 } from '../Icons';
 import './DailyBooking.css';
 
+const STORAGE_KEY = 'aarambh_blablacar_rides_v1';
+
+const DEFAULT_BLABLA_RIDES = [
+  {
+    id: 'bbc-1',
+    time: '06:30 AM',
+    from: 'Sangamner',
+    to: 'Pune (Wakad / Swargate)',
+    seats: 4,
+    price: 400,
+    car: 'Maruti XL6',
+    url: 'https://www.blablacar.in/search?fn=Sangamner&tn=Pune',
+    status: 'available',
+  },
+  {
+    id: 'bbc-2',
+    time: '05:30 PM',
+    from: 'Pune (Swargate / Wakad)',
+    to: 'Sangamner',
+    seats: 3,
+    price: 400,
+    car: 'Maruti XL6',
+    url: 'https://www.blablacar.in/search?fn=Pune&tn=Sangamner',
+    status: 'filling',
+  },
+];
+
 function DailyBooking() {
   const [selectedSeats, setSelectedSeats] = useState([]);
+  const [blablaRides, setBlablaRides] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return DEFAULT_BLABLA_RIDES;
+  });
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newRide, setNewRide] = useState({
+    time: '07:00 AM',
+    from: 'Sangamner',
+    to: 'Pune',
+    seats: '4',
+    price: '400',
+    url: 'https://www.blablacar.in/search?fn=Sangamner&tn=Pune',
+  });
+  const [syncing, setSyncing] = useState(false);
+
   const bookedSeats = [2, 5];
   const pricePerSeat = 400;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(blablaRides));
+    } catch {
+      // ignore storage errors
+    }
+  }, [blablaRides]);
+
+  useEffect(() => {
+    const feedUrl = import.meta.env.VITE_BLABLACAR_FEED_URL;
+    if (!feedUrl) return;
+    let cancelled = false;
+    fetch(feedUrl)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        const items = Array.isArray(data) ? data : data.rides;
+        if (Array.isArray(items) && items.length > 0) {
+          setBlablaRides(items);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const toggleSeat = (n) => {
     if (bookedSeats.includes(n)) return;
     setSelectedSeats((prev) =>
       prev.includes(n) ? prev.filter((s) => s !== n) : [...prev, n]
     );
+  };
+
+  const handleAddBlablaRide = (e) => {
+    e.preventDefault();
+    const seatsNum = Math.max(1, Math.min(6, parseInt(newRide.seats, 10) || 4));
+    const entry = {
+      id: `bbc-${Date.now()}`,
+      time: newRide.time.trim() || '07:00 AM',
+      from: newRide.from.trim() || 'Sangamner',
+      to: newRide.to.trim() || 'Pune',
+      seats: seatsNum,
+      price: parseInt(newRide.price, 10) || 400,
+      car: 'Maruti XL6',
+      url: newRide.url.trim() || 'https://www.blablacar.in/search?fn=Sangamner&tn=Pune',
+      status: seatsNum <= 2 ? 'filling' : 'available',
+    };
+    setBlablaRides((prev) => [entry, ...prev]);
+    setShowAddForm(false);
+  };
+
+  const handleRemoveRide = (id) => {
+    setBlablaRides((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  const handleSyncFeed = () => {
+    const feedUrl = import.meta.env.VITE_BLABLACAR_FEED_URL;
+    setSyncing(true);
+    if (!feedUrl) {
+      setTimeout(() => setSyncing(false), 500);
+      return;
+    }
+    fetch(feedUrl)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const items = Array.isArray(data) ? data : data?.rides;
+        if (Array.isArray(items) && items.length > 0) {
+          setBlablaRides(items);
+        }
+      })
+      .finally(() => setSyncing(false));
   };
 
   const schedules = [
@@ -227,6 +346,146 @@ function DailyBooking() {
                 <ArrowRight size={14} strokeWidth={2.5} />
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* BlaBlaCar Daily Rides Sync Panel */}
+        <div className="blabla">
+          <div className="blabla__header">
+            <div className="blabla__title-wrap">
+              <span className="blabla__badge">BlaBlaCar</span>
+              <div>
+                <h3 className="blabla__title">Also Listed on BlaBlaCar (Sangamner ↔ Pune)</h3>
+                <p className="blabla__sub">
+                  Check our daily BlaBlaCar carpool rides or sync your latest BlaBlaCar listing right here.
+                </p>
+              </div>
+            </div>
+
+            <div className="blabla__actions">
+              <button
+                type="button"
+                className="blabla__btn blabla__btn--ghost"
+                onClick={handleSyncFeed}
+                disabled={syncing}
+              >
+                <RefreshCw size={14} className={syncing ? 'blabla__spin' : ''} />
+                <span>{syncing ? 'Syncing...' : 'Sync Feed'}</span>
+              </button>
+              <button
+                type="button"
+                className="blabla__btn blabla__btn--add"
+                onClick={() => setShowAddForm((prev) => !prev)}
+              >
+                <span>{showAddForm ? 'Close Form' : '+ Add BlaBlaCar Ride'}</span>
+              </button>
+              <a
+                href="https://www.blablacar.in/search?fn=Sangamner&tn=Pune"
+                target="_blank"
+                rel="noreferrer"
+                className="blabla__btn blabla__btn--live"
+              >
+                <span>Open BlaBlaCar</span>
+                <ExternalLink size={14} />
+              </a>
+            </div>
+          </div>
+
+          {showAddForm && (
+            <form className="blabla__form" onSubmit={handleAddBlablaRide}>
+              <input
+                type="text"
+                placeholder="Time (e.g. 07:00 AM)"
+                value={newRide.time}
+                onChange={(e) => setNewRide({ ...newRide, time: e.target.value })}
+                required
+              />
+              <input
+                type="text"
+                placeholder="From (Sangamner)"
+                value={newRide.from}
+                onChange={(e) => setNewRide({ ...newRide, from: e.target.value })}
+                required
+              />
+              <input
+                type="text"
+                placeholder="To (Pune)"
+                value={newRide.to}
+                onChange={(e) => setNewRide({ ...newRide, to: e.target.value })}
+                required
+              />
+              <input
+                type="number"
+                min="1"
+                max="6"
+                placeholder="Seats"
+                value={newRide.seats}
+                onChange={(e) => setNewRide({ ...newRide, seats: e.target.value })}
+                required
+              />
+              <input
+                type="url"
+                placeholder="Paste your BlaBlaCar ride link"
+                value={newRide.url}
+                onChange={(e) => setNewRide({ ...newRide, url: e.target.value })}
+              />
+              <button type="submit" className="blabla__save-btn">
+                Save Ride
+              </button>
+            </form>
+          )}
+
+          <div className="blabla__grid">
+            {blablaRides.map((ride) => (
+              <div key={ride.id} className="blabla__card">
+                <div className="blabla__card-top">
+                  <span className="blabla__time">{ride.time}</span>
+                  <span className="blabla__pill">Listed on BlaBlaCar</span>
+                  <button
+                    type="button"
+                    className="blabla__remove"
+                    onClick={() => handleRemoveRide(ride.id)}
+                    aria-label="Remove ride"
+                    title="Remove ride"
+                  >
+                    <X size={13} />
+                  </button>
+                </div>
+
+                <div className="blabla__route">
+                  <strong>{ride.from}</strong>
+                  <ArrowRight size={15} />
+                  <strong>{ride.to}</strong>
+                </div>
+
+                <div className="blabla__meta">
+                  <span>{ride.car} • {ride.seats} seats left</span>
+                  <strong className="blabla__price">₹{ride.price}/seat</strong>
+                </div>
+
+                <div className="blabla__card-actions">
+                  <a
+                    href={ride.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="blabla__link-btn"
+                  >
+                    <span>Book on BlaBlaCar</span>
+                    <ExternalLink size={13} />
+                  </a>
+                  <a
+                    href="#booking"
+                    className="blabla__direct-btn"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  >
+                    Book Direct
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
