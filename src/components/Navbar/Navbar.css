@@ -48,7 +48,7 @@
 }
 
 .nav__logo:hover .nav__logo-mark {
-  transform: rotate(-8deg) scale(1.06);
+  transform: scale(1.08);
   box-shadow: 0 10px 24px rgba(255, 94, 26, 0.42);
 }
 

@@ -1,15 +1,26 @@
-.mouse-canvas {
+.mouse-dot {
   display: none;
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
   pointer-events: none;
-  z-index: 9998;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
 @media (pointer: fine) {
-  .mouse-canvas {
+  .mouse-dot {
     display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 12px rgba(255, 94, 26, 0.65);
+    will-change: transform;
+  }
+
+  .mouse-dot--active {
+    opacity: 1;
   }
 }
