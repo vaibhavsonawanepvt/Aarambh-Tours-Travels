@@ -21,10 +21,10 @@ function Hero() {
   }, []);
 
   const stats = [
-    { value: '5,000+', label: 'Happy Travelers', icon: Users, color: '#ff5e1a', bg: '#fff1eb' },
-    { value: '50+', label: 'Tour Packages', icon: Map, color: '#6366f1', bg: '#eef2ff' },
-    { value: '10+', label: 'Years of Trust', icon: Award, color: '#10b981', bg: '#ecfdf5' },
-    { value: '24/7', label: 'Customer Support', icon: Headphones, color: '#0ea5e9', bg: '#f0f9ff' },
+    { value: '5,000+', label: 'Happy Travelers', icon: Users, color: '#f97316', bg: '#fff4eb' },
+    { value: '50+', label: 'Tour Packages', icon: Map, color: '#0b2c63', bg: '#eaf1fb' },
+    { value: '10+', label: 'Years of Trust', icon: Award, color: '#0284c7', bg: '#e0f2fe' },
+    { value: '24/7', label: 'Customer Support', icon: Headphones, color: '#f59e0b', bg: '#fffbeb' },
   ];
 
   return (

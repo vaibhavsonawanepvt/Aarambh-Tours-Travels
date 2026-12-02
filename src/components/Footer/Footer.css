@@ -1,8 +1,8 @@
 .footer {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #0b1026 0%, #070a18 100%);
-  color: #94a3b8;
+  background: linear-gradient(180deg, #0b2c63 0%, #061838 100%);
+  color: #b8c7e0;
   padding: 64px 32px 28px;
 }
 
@@ -13,7 +13,7 @@
   transform: translateX(-50%);
   width: 680px;
   height: 240px;
-  background: radial-gradient(circle, rgba(255, 94, 26, 0.16), rgba(99, 102, 241, 0.08), transparent 70%);
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.2), rgba(14, 165, 233, 0.12), transparent 70%);
   pointer-events: none;
 }
 
