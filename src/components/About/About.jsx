@@ -1,4 +1,5 @@
-import { ShieldCheck, Clock, Headphones, Car, Star, Award, Compass, Sparkles } from '../Icons';
+import { ShieldCheck, Clock, Headphones, Car, Star, Award, Sparkles } from '../Icons';
+import logoImg from '../../assets/logo.jpeg';
 import './About.css';
 
 function About() {
@@ -33,7 +34,7 @@ function About() {
             </p>
             <div className="about__owner">
               <div className="about__owner-avatar">
-                <Compass size={26} strokeWidth={2} />
+                <img src={logoImg} alt="Aarambh Tours & Travels" className="about__owner-img" />
               </div>
               <div className="about__owner-info">
                 <span className="about__owner-name">Aarambh Tours &amp; Travels</span>
@@ -45,8 +46,8 @@ function About() {
           <div className="about__image">
             <div className="about__image-card">
               <div className="about__image-badge">Since 2015</div>
-              <div className="about__image-icon">
-                <Car size={54} strokeWidth={1.6} />
+              <div className="about__image-logo-wrap">
+                <img src={logoImg} alt="Aarambh Tours & Travels Emblem" className="about__image-logo" />
               </div>
               <h3 className="about__image-title">Driven by Trust &amp; Comfort</h3>
               <div className="about__image-stats">

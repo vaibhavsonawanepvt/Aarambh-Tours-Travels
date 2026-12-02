@@ -1,5 +1,4 @@
 import {
-  Compass,
   MapPin,
   PhoneCall,
   Mail,
@@ -9,6 +8,7 @@ import {
   MessageCircle,
   ExternalLink,
 } from '../Icons';
+import logoImg from '../../assets/logo.jpeg';
 import './Footer.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -51,7 +51,7 @@ function Footer() {
           <div className="footer__brand">
             <div className="footer__logo">
               <div className="footer__logo-mark">
-                <Compass size={22} strokeWidth={2.2} />
+                <img src={logoImg} alt="Aarambh Tours & Travels Logo" className="footer__logo-img" />
               </div>
               <div>
                 <span className="footer__logo-name">Aarambh</span>

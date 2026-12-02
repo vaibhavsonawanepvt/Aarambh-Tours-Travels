@@ -44,15 +44,22 @@
 }
 
 .about__owner-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: white;
+  border: 2px solid rgba(16, 25, 66, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.about__owner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .about__owner-name {
@@ -98,17 +105,22 @@
   margin-bottom: 24px;
 }
 
-.about__image-icon {
-  width: 96px;
-  height: 96px;
+.about__image-logo-wrap {
+  width: 130px;
+  height: 130px;
   margin: 0 auto 20px;
-  border-radius: 26px;
-  background: rgba(255, 94, 26, 0.18);
-  color: #ff8a3d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: white;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
   animation: floatSlow 5s ease-in-out infinite;
+}
+
+.about__image-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .about__image-title {

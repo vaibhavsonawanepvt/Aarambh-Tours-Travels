@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import {
-  Compass,
   ChevronDown,
   ArrowRight,
   Crown,
@@ -11,6 +10,7 @@ import {
   Map,
   Plane,
 } from '../Icons';
+import logoImg from '../../assets/logo.jpeg';
 import './Navbar.css';
 
 function Navbar() {
@@ -64,7 +64,7 @@ function Navbar() {
       <div className="nav__inner">
         <a href="#home" className="nav__logo" onClick={(e) => scrollTo(e, '#home')}>
           <div className="nav__logo-mark">
-            <Compass size={22} strokeWidth={2.2} />
+            <img src={logoImg} alt="Aarambh Tours & Travels Logo" className="nav__logo-img" />
           </div>
           <div className="nav__logo-text">
             <span className="nav__logo-name">Aarambh</span>
