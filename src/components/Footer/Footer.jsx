@@ -164,7 +164,7 @@ function Footer() {
 
         <div className="footer__bottom">
           <p>© {CURRENT_YEAR} Aarambh Tours &amp; Travels. All rights reserved.</p>
-          <p>Sangamner, Maharashtra — India</p>
+          <p>Developed by <strong>Vaibhav Sonawane</strong></p>
         </div>
       </div>
     </footer>

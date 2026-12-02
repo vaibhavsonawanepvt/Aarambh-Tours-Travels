@@ -24,6 +24,13 @@ function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
   const navLinks = [
     { label: 'Home', href: '#home' },
     {
@@ -60,7 +67,7 @@ function Navbar() {
   };
 
   return (
-    <nav className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
+    <nav className={`nav ${scrolled ? 'nav--scrolled' : ''} ${menuOpen ? 'nav--menu-open' : ''}`}>
       <div className="nav__inner">
         <a href="#home" className="nav__logo" onClick={(e) => scrollTo(e, '#home')}>
           <div className="nav__logo-mark">
